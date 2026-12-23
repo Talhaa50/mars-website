@@ -38,3 +38,5 @@
 .dock{position:fixed;right:20px;bottom:20px;z-index:8;display:flex;gap:8px}.dock a{display:flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:rgba(14,14,17,.92);border:1px solid var(--gold);color:var(--gold-2);font:500 14px/1 var(--sans)}.dock .wa{background:#1f7a46;border-color:#1f7a46;color:#fff}.menu-open .dock{display:none}
 @media (max-width:1000px){.off-grid{grid-template-columns:1fr}}@media (max-width:700px){.dock{left:14px;right:14px;bottom:12px}.dock a{flex:1;justify-content:center}.mk b{font-size:11px;padding:2px 5px}.mk i{width:20px;height:20px;left:-10px;top:-10px;line-height:17px;font-size:11px}.foot{padding-bottom:80px}.stop,.stop:nth-child(2n){padding-bottom:84px!important}}
 .hero-t .rtag i{display:none}
+.split .ln{padding-bottom:.22em;margin-bottom:-.22em}
+@media (max-width:1320px) and (min-width:701px){.hero-facts{padding-right:270px}}
