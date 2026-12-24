@@ -40,3 +40,6 @@
 .hero-t .rtag i{display:none}
 .split .ln{padding-bottom:.22em;margin-bottom:-.22em}
 @media (max-width:1320px) and (min-width:701px){.hero-facts{padding-right:270px}}
+@media (min-width:1001px){.build-meter{margin-bottom:64px;font-size:clamp(70px,10vw,160px)}}
+@media (max-width:1000px){.build-copy .eyebrow{display:none}.build-copy{padding:16px 20px!important;margin-bottom:62px}.build-title{font-size:27px!important;margin-bottom:10px!important}.build-title br{display:none}.steps li{padding:7px 0 7px 34px!important}.steps li:not(.on) b{font-size:15px}}
+@media (max-width:1000px){.build-title em{margin-left:.25em}.steps li:before{top:12px!important}}
