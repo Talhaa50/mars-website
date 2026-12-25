@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mars leads</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="leads.css"></head>
+<body><main id="login" hidden><form id="loginForm"><h1>Mars leads</h1><p>For the Mars team only.</p><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="pri">Sign in</button><p class="err" role="alert"></p></form></main>
+<div id="app" hidden><header><h1>Mars leads</h1><button id="notify" hidden>Turn on alerts</button><button id="csv">Download CSV</button><button id="out">Sign out</button></header>
+<div id="bar" role="status"></div><nav id="tabs" aria-label="Filter leads"></nav><input id="q" type="search" placeholder="Search name, number or block" aria-label="Search leads"><section id="list" aria-live="polite"></section></div>
+<dialog id="one"></dialog><script src="supabase-2.121.0.js"></script><script src="leads.js"></script></body></html>
