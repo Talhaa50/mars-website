@@ -15,6 +15,7 @@
     payment_plan: { h: 'Get this payment plan', p: 'Leave your number and Mars will go through the plan with you.', b: 'Send on WhatsApp', m: 'I am interested in this payment plan.' },
     whatsapp: { h: 'Chat with Mars', p: 'Leave your number so we can call you back if the chat drops.', b: 'Open WhatsApp', m: 'I have a question about plots.' }
   };
+  KINDS.townhouse = { h: 'Townhouse Residences', p: 'Leave your number and Mars will send you the brochure and floor prices.', b: 'Get the brochure on WhatsApp', m: 'Please send me the Townhouse Residences brochure and prices.', wa: '923037144462', save: 'payment_plan', block: 'Townhouse Residences' };
   const nice = (d) => new Date(d + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
   function check(o) {
@@ -24,12 +25,12 @@
     if (o.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) return ['email', 'Please check the email address, or leave it empty.'];
     return null;
   }
-  const link = (o) => `https://wa.me/${WA}?text=` + encodeURIComponent([`Assalam o alaikum Mars, I am ${o.name}.`, KINDS[o.kind].m, o.interest && `I want to: ${o.interest}`, o.block && `Block: ${o.block}`, o.visit_on && `Preferred day: ${nice(o.visit_on)}`, o.country && `I live in: ${o.country}`, `My number: ${o.phone}`].filter(Boolean).join('\n'));
+  const link = (o) => `https://wa.me/${o.block === KINDS.townhouse.block ? KINDS.townhouse.wa : WA}?text=` + encodeURIComponent([`Assalam o alaikum Mars, I am ${o.name}.`, KINDS[o.kind].m, o.interest && `I want to: ${o.interest}`, o.block && `Block: ${o.block}`, o.visit_on && `Preferred day: ${nice(o.visit_on)}`, o.country && `I live in: ${o.country}`, `My number: ${o.phone}`].filter(Boolean).join('\n'));
 
   // opens WhatsApp at once (browsers only allow that during the tap) while the lead is being saved
   async function send(raw, msg) {
     const o = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, String(v || '').trim() || null])), url = link(o);
-    const save = async () => { for (let i = 0; i < 2; i++) { try { const r = await fetch(API, { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ ...o, source }) }); if (r.ok) return true; if (r.status < 500) return false } catch {} } return false };
+    const save = async () => { for (let i = 0; i < 2; i++) { try { const r = await fetch(API, { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ ...o, kind: KINDS[o.kind].save || o.kind, source }) }); if (r.ok) return true; if (r.status < 500) return false } catch {} } return false };
     const saving = save(), a = document.createElement('a');
     const w = window.open(url, '_blank'); if (w) try { w.opener = null } catch {}
     msg.textContent = 'Sending…';
@@ -55,7 +56,7 @@
   const tomorrow = () => { const d = new Date(Date.now() + 864e5); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10) };
 
   function open(kind, extra = {}, href) {
-    cur = { kind, ...extra }; const k = KINDS[kind];
+    const k = KINDS[kind]; cur = { kind, ...(k.block ? { block: k.block } : {}), ...extra };
     $('h2', dlg).textContent = extra.block && kind === 'payment_plan' ? `${extra.block} plan` : k.h; $('.ld-p', dlg).textContent = k.p; $('button[type=submit] span', dlg).textContent = k.b;
     $('.ld-day', dlg).hidden = kind !== 'site_visit'; form.visit_on.min = tomorrow(); if (kind !== 'site_visit') form.visit_on.value = '';
     const s = $('.ld-skip', dlg); s.hidden = kind !== 'whatsapp'; s.href = href || `https://wa.me/${WA}`; msg.textContent = '';

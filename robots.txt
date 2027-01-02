@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mars-associates-lahore.vercel.app/sitemap.xml
+Sitemap: https://marsassociates-pk.vercel.app/sitemap.xml
